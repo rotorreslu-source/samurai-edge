@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMURAI EDGE — Options Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #04070a;
+  --s1: #080d12;
+  --s2: #0d1520;
+  --border: #162030;
+  --border2: #1e3045;
+  --green: #00e87a;
+  --green2: #00b85f;
+  --red: #ff3355;
+  --yellow: #ffc840;
+  --blue: #38b6ff;
+  --text: #8fa8c0;
+  --text2: #c5d8e8;
+  --white: #e8f4ff;
+  --gold: #ffd060;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text2);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Grid bg */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(0,232,122,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,232,122,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none; z-index:0;
+}
+
+/* ── HEADER ── */
+header {
+  position: relative; z-index:10;
+  display: flex; align-items: center; gap:20px;
+  padding: 0 32px;
+  height: 64px;
+  background: rgba(8,13,18,0.95);
+  border-bottom: 1px solid var(--border2);
+  backdrop-filter: blur(20px);
+}
+
+.logo-mark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 4px;
+  color: var(--green);
+  text-shadow: 0 0 30px rgba(0,232,122,0.4);
+}
+
+.logo-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border-left: 1px solid var(--border2);
+  padding-left: 16px;
+  margin-left: 4px;
+}
+
+.header-right {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 16px;
+}
+
+.live-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+
+.pulse {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* ── TABS ── */
+.tabs {
+  position: relative; z-index:5;
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--s1);
+  padding: 0 32px;
+}
+
+.tab {
+  padding: 16px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.tab:hover { color: var(--text2); }
+.tab.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+.tab-num {
+  font-size: 9px;
+  opacity: 0.5;
+  margin-right: 6px;
+}
+
+/* ── PANELS ── */
+.panel {
+  display: none;
+  position: relative; z-index:1;
+  padding: 32px;
+  min-height: calc(100vh - 120px);
+}
+.panel.active { display: block; }
+
+/* ── MARKET INTEL PANEL ── */
+.intel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.intel-card {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.intel-card:hover { border-color: var(--border2); }
+
+.card-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(0,232,122,0.03);
+}
+
+.card-header-icon {
+  font-size: 14px;
+}
+
+.card-header h3 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.card-body { padding: 20px; }
+
+/* Bias meter */
+.bias-display {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.bias-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  letter-spacing: 4px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.bias-bullish { color: var(--green); text-shadow: 0 0 40px rgba(0,232,122,0.3); }
+.bias-bearish { color: var(--red); text-shadow: 0 0 40px rgba(255,51,85,0.3); }
+.bias-neutral { color: var(--yellow); text-shadow: 0 0 40px rgba(255,200,64,0.3); }
+.bias-volatile { color: var(--blue); text-shadow: 0 0 40px rgba(56,182,255,0.3); }
+
+.bias-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+/* Headlines */
+.headline-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 12px;
+  align-items: flex-start;
+}
+
+.headline-item:last-child { border-bottom: none; }
+
+.hl-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.hl-dot.bull { background: var(--green); }
+.hl-dot.bear { background: var(--red); }
+.hl-dot.neut { background: var(--yellow); }
+
+.hl-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text2);
+}
+
+.hl-source {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text);
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+
+/* Polymarket */
+.poly-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+
+.poly-item:last-child { border-bottom: none; }
+
+.poly-prob {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  min-width: 56px;
+  text-align: right;
+}
+
+.poly-bar-wrap {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.poly-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.poly-event {
+  font-size: 12px;
+  color: var(--text2);
+  flex: 2;
+  line-height: 1.3;
+}
+
+/* Scan recommendations */
+.scan-recs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.scan-rec-card {
+  background: rgba(0,232,122,0.04);
+  border: 1px solid rgba(0,232,122,0.15);
+  border-radius: 6px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.scan-rec-card:hover {
+  background: rgba(0,232,122,0.08);
+  border-color: rgba(0,232,122,0.3);
+  transform: translateY(-2px);
+}
+
+.scan-rec-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.scan-rec-why {
+  font-size: 11px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.scan-rec-tags {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  margin-top: 8px;
+}
+
+.tag-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+.tag-bull { background: rgba(0,232,122,0.1); color: var(--green); }
+.tag-bear { background: rgba(255,51,85,0.1); color: var(--red); }
+.tag-neut { background: rgba(255,200,64,0.1); color: var(--yellow); }
+.tag-credit { background: rgba(56,182,255,0.1); color: var(--blue); }
+
+/* ── ANALYZER PANEL ── */
+.analyzer-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.upload-section {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  position: sticky;
+  top: 24px;
+}
+
+.section-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(0,232,122,0.03);
+}
+
+.section-header h2 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.scan-slots {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scan-slot {
+  background: rgba(4,7,10,0.6);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  transition: border-color 0.2s;
+}
+
+.scan-slot.has-file {
+  border-color: rgba(0,232,122,0.3);
+}
+
+.slot-header {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+
+.slot-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  min-width: 20px;
+}
+
+.slot-num.active { color: var(--green); }
+
+.slot-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.file-input-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.file-btn {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  background: var(--border);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.file-btn:hover { background: var(--border2); color: var(--text2); }
+.file-btn.loaded { background: rgba(0,232,122,0.08); border-color: rgba(0,232,122,0.3); color: var(--green); }
+
+input[type="file"] {
+  position: absolute; inset: 0;
+  opacity: 0; cursor: pointer;
+  width: 100%; height: 100%;
+}
+
+textarea.desc-input {
+  width: 100%;
+  height: 72px;
+  background: rgba(4,7,10,0.8);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 10px 12px;
+  resize: none;
+  outline: none;
+  line-height: 1.6;
+  transition: border-color 0.2s;
+}
+
+textarea.desc-input:focus { border-color: var(--green2); }
+textarea.desc-input::placeholder { color: var(--text); font-size: 9px; }
+
+.context-row {
+  padding: 0 16px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ctx-field { display: flex; flex-direction: column; gap: 5px; }
+
+.ctx-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+select.ctx-select {
+  background: rgba(4,7,10,0.8);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 8px 10px;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+select.ctx-select:focus { border-color: var(--green2); }
+select.ctx-select option { background: var(--s2); }
+
+.analyze-btn {
+  margin: 0 16px 16px;
+  width: calc(100% - 32px);
+  padding: 15px;
+  background: var(--green);
+  color: #000;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 4px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.analyze-btn:hover {
+  background: #00ffaa;
+  box-shadow: 0 0 30px rgba(0,232,122,0.4);
+  transform: translateY(-1px);
+}
+
+.analyze-btn:disabled {
+  background: var(--border2);
+  color: var(--text);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── RESULTS ── */
+.results-area {
+  min-height: 400px;
+}
+
+.empty-results {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 400px; gap: 16px;
+  color: var(--text);
+}
+
+.empty-icon {
+  font-size: 48px; opacity: 0.2;
+}
+
+.empty-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Summary bar */
+.results-summary {
+  display: flex; gap: 24px; align-items: center;
+  padding: 14px 20px;
+  background: rgba(0,232,122,0.04);
+  border: 1px solid rgba(0,232,122,0.12);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sum-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+.sum-item span { color: var(--green); font-weight: 600; }
+
+/* Trade cards */
+.trade-card {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  animation: fadeUp 0.4s ease forwards;
+  opacity: 0; transform: translateY(12px);
+}
+
+.trade-card:nth-child(1) { animation-delay: 0.05s; }
+.trade-card:nth-child(2) { animation-delay: 0.12s; }
+.trade-card:nth-child(3) { animation-delay: 0.19s; }
+.trade-card:nth-child(4) { animation-delay: 0.26s; }
+.trade-card:nth-child(5) { animation-delay: 0.33s; }
+
+@keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+.trade-card.r1 { border-left: 3px solid var(--gold); }
+.trade-card.r2 { border-left: 3px solid var(--blue); }
+.trade-card.r3 { border-left: 3px solid var(--yellow); }
+.trade-card.r4, .trade-card.r5 { border-left: 3px solid var(--border2); }
+
+.tc-top {
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.tc-top:hover { background: rgba(255,255,255,0.02); }
+
+.tc-rank {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  line-height: 1;
+  min-width: 36px;
+}
+
+.r1 .tc-rank { color: var(--gold); }
+.r2 .tc-rank { color: var(--blue); }
+.r3 .tc-rank { color: var(--yellow); }
+.r4 .tc-rank, .r5 .tc-rank { color: var(--text); }
+
+.tc-main { flex: 1; }
+
+.tc-ticker-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 4px;
+}
+
+.tc-ticker {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.tc-strategy {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.strat-bull { background: rgba(0,232,122,0.1); color: var(--green); border: 1px solid rgba(0,232,122,0.2); }
+.strat-bear { background: rgba(255,51,85,0.1); color: var(--red); border: 1px solid rgba(255,51,85,0.2); }
+.strat-neut { background: rgba(56,182,255,0.1); color: var(--blue); border: 1px solid rgba(56,182,255,0.2); }
+
+.tc-subtitle {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.tc-score-area { text-align: right; }
+
+.tc-score {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.score-hi { color: var(--green); }
+.score-md { color: var(--yellow); }
+.score-lo { color: var(--text); }
+
+.tc-score-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: var(--text);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.tc-chevron {
+  font-size: 12px;
+  color: var(--text);
+  transition: transform 0.2s;
+  margin-left: 4px;
+}
+
+.tc-chevron.open { transform: rotate(90deg); }
+
+/* Card expanded body */
+.tc-body {
+  display: none;
+  border-top: 1px solid var(--border);
+}
+
+.tc-body.open { display: block; }
+
+/* Structure block — THE HERO */
+.structure-block {
+  padding: 20px;
+  background: rgba(0,0,0,0.3);
+  border-bottom: 1px solid var(--border);
+}
+
+.struct-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--blue);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.legs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.legs-table tr { border-bottom: 1px solid var(--border); }
+.legs-table tr:last-child { border-bottom: none; }
+
+.legs-table td {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.leg-action {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 60px;
+}
+
+.leg-sell { color: var(--red); }
+.leg-buy { color: var(--green); }
+
+.leg-qty {
+  color: var(--text);
+  font-size: 11px;
+  min-width: 30px;
+}
+
+.leg-strike {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.leg-type {
+  color: var(--text2);
+}
+
+.leg-exp {
+  color: var(--yellow);
+  font-size: 11px;
+}
+
+.leg-price {
+  color: var(--green);
+  text-align: right;
+  font-weight: 600;
+}
+
+.struct-summary {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.struct-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+}
+
+.struct-item .si-label { color: var(--text); letter-spacing: 1px; }
+.struct-item .si-val { color: var(--white); font-weight: 600; font-size: 13px; margin-top: 2px; }
+.struct-item .si-val.pos { color: var(--green); }
+.struct-item .si-val.neg { color: var(--red); }
+
+/* Info blocks */
+.info-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+
+.info-block {
+  padding: 16px 20px;
+  border-right: 1px solid var(--border);
+}
+
+.info-block:last-child { border-right: none; }
+
+.ib-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.ib-title.green { color: var(--green); }
+.ib-title.red { color: var(--red); }
+.ib-title.yellow { color: var(--yellow); }
+
+.ib-text {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text2);
+}
+
+/* Metrics row */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.metric-cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+
+.metric-cell:last-child { border-right: none; }
+
+.mc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: var(--text);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.mc-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* GO / NO-GO */
+.go-nogo {
+  display: flex; align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.go-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  padding: 8px 24px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.go-btn.go {
+  background: rgba(0,232,122,0.15);
+  color: var(--green);
+  border: 1px solid rgba(0,232,122,0.3);
+}
+
+.go-btn.go:hover {
+  background: rgba(0,232,122,0.25);
+  box-shadow: 0 0 20px rgba(0,232,122,0.2);
+}
+
+.go-btn.nogo {
+  background: rgba(255,51,85,0.1);
+  color: var(--red);
+  border: 1px solid rgba(255,51,85,0.2);
+}
+
+.go-btn.nogo:hover { background: rgba(255,51,85,0.2); }
+
+.go-reason {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text);
+  flex: 1;
+  letter-spacing: 0.5px;
+}
+
+/* Loading */
+.loading-wrap {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 300px; gap: 20px;
+}
+
+.loading-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: textPulse 1.5s infinite;
+}
+
+@keyframes textPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+.loading-dots {
+  display: flex; gap: 8px;
+}
+
+.ld { width:10px; height:10px; border-radius:50%; background:var(--green); animation: ldPulse 1.2s infinite; }
+.ld:nth-child(2) { animation-delay:.2s; }
+.ld:nth-child(3) { animation-delay:.4s; }
+
+@keyframes ldPulse { 0%,80%,100%{opacity:.15;transform:scale(.7)} 40%{opacity:1;transform:scale(1)} }
+
+/* Error */
+.error-box {
+  margin: 20px;
+  padding: 16px 20px;
+  background: rgba(255,51,85,0.06);
+  border: 1px solid rgba(255,51,85,0.2);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--red);
+  line-height: 1.6;
+}
+
+/* Intel loading */
+.intel-loading {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+/* Disclaimer */
+.disclaimer {
+  text-align: center;
+  padding: 20px 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text);
+  letter-spacing: 1px;
+  border-top: 1px solid var(--border);
+  opacity: 0.6;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">SAMURAI EDGE</div>
+  <div class="logo-sub">Options Intelligence · Goldman Mode</div>
+  <div class="header-right">
+    <div class="live-badge">
+      <div class="pulse"></div>
+      <span>LIVE INTEL</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('intel')">
+    <span class="tab-num">01</span>INTELIGENCIA DE MERCADO
+  </div>
+  <div class="tab" onclick="switchTab('analyzer')">
+    <span class="tab-num">02</span>ANALIZADOR DE SCANS
+  </div>
+</div>
+
+<!-- ══ PANEL 1: MARKET INTEL ══════════════════════════════════════════════ -->
+<div class="panel active" id="panel-intel">
+
+  <div id="intel-content">
+    <div class="intel-loading">
+      <div class="loading-dots">
+        <div class="ld"></div><div class="ld"></div><div class="ld"></div>
+      </div>
+      <span>ANALIZANDO MERCADO — Reuters · MarketWatch · Polymarket...</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ PANEL 2: SCAN ANALYZER ════════════════════════════════════════════ -->
+<div class="panel" id="panel-analyzer">
+  <div class="analyzer-layout">
+
+    <!-- LEFT: Upload -->
+    <div class="upload-section">
+      <div class="section-header">
+        <span>📂</span>
+        <h2>Cargar Scans (hasta 5)</h2>
+      </div>
+
+      <div class="scan-slots" id="scanSlots">
+        <!-- slots injected by JS -->
+      </div>
+
+      <div style="padding:0 16px 12px;">
+        <div class="ctx-label" style="margin-bottom:6px;">TU VISION — Niveles, thesis, lo que ves</div>
+        <textarea class="desc-input" id="traderInput" style="height:110px;width:100%;" placeholder="Escribe lo que ves en el mercado HOY:
+&#10;Ej: NVDA testeando soporte 170, reboto 3 veces. SPY rompió 200DMA ayer, sesgo bajista. META en maximos parece extended. VIX en 25 zona de miedo. Quiero trades cortos esta semana y si hay algo explosivo hoy lo veo en tecnologia..."></textarea>
+      </div>
+      <div class="context-row">
+        <div class="ctx-field">
+          <label class="ctx-label">Sesgo Personal</label>
+          <select class="ctx-select" id="ctxBias">
+            <option value="usar_intel">Usar análisis de mercado</option>
+            <option value="bullish">Bullish</option>
+            <option value="bearish">Bearish</option>
+            <option value="neutral">Neutral</option>
+            <option value="volatile">Alta volatilidad</option>
+          </select>
+        </div>
+        <div class="ctx-field">
+          <label class="ctx-label">Capital / Trade</label>
+          <select class="ctx-select" id="ctxCapital">
+            <option value="small">$500 – $2,000</option>
+            <option value="medium" selected>$2,000 – $7,500</option>
+            <option value="large">$7,500 – $20,000</option>
+            <option value="xlarge">$20,000+</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="analyze-btn" id="analyzeBtn" onclick="runAnalysis()">
+        ⚡ ANALIZAR TRADES
+      </button>
+    </div>
+
+    <!-- RIGHT: Results -->
+    <div class="results-area" id="resultsArea">
+      <div class="empty-results">
+        <div class="empty-icon">◈</div>
+        <div class="empty-text">Carga tus scans y analiza</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="disclaimer">
+  ⚠ SOLO EDUCATIVO — No es asesoramiento financiero. Las opciones implican riesgo sustancial de pérdida.
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+<script>
+// ── SCAN DATABASE (built-in) ──────────────────────────────────────────────
+const SCAN_DB = [
+  {nombre:"Safe Covered Calls",sesgo:"Bullish",tipo:"Credit",estrategia:"Covered Call",carry:"Positivo",ideal:"Mercado estable alcista",tags:"Bullish,Credit,Safe"},
+  {nombre:"Risky Covered Calls",sesgo:"Bullish",tipo:"Credit",estrategia:"Covered Call",carry:"Positivo",ideal:"IV alta con momentum",tags:"Bullish,Credit,High reward"},
+  {nombre:"High Probability Naked Puts",sesgo:"Bullish",tipo:"Credit",estrategia:"Naked Put",carry:"Positivo",ideal:"Sesgo bullish IV moderada",tags:"Bullish,Credit,High probability"},
+  {nombre:"Sell OTM Put Spreads",sesgo:"Bullish",tipo:"Credit",estrategia:"Bull Put Spread",carry:"Positivo",ideal:"Sesgo bullish IV moderada",tags:"Bullish,Credit,Limited risk"},
+  {nombre:"Bull Put Spread Positive Shock",sesgo:"Bullish",tipo:"Credit",estrategia:"Bull Put Spread",carry:"Positivo",ideal:"Post breakout o noticias positivas",tags:"Bullish,Credit,Earnings"},
+  {nombre:"High Probability Bull Call Spreads",sesgo:"Bullish",tipo:"Debit",estrategia:"Bull Call Spread",carry:"Negativo",ideal:"Sesgo bullish IV baja",tags:"Bullish,Debit,High probability"},
+  {nombre:"Buy Cheap Calls",sesgo:"Bullish",tipo:"Debit",estrategia:"Long Call",carry:"Negativo",ideal:"IV baja stock alta volatilidad real",tags:"Bullish,Debit,High reward"},
+  {nombre:"Weekly Calls Explode 1 ATR",sesgo:"Bullish",tipo:"Debit",estrategia:"Long Call",carry:"Negativo",ideal:"Catalizador inminente 0-7 DTE",tags:"Bullish,Debit,High risk,0-7DTE"},
+  {nombre:"Sell OTM Call Spreads",sesgo:"Bearish",tipo:"Credit",estrategia:"Bear Call Spread",carry:"Positivo",ideal:"Sesgo bajista resistencia clara",tags:"Bearish,Credit,Limited risk"},
+  {nombre:"Bear Call Spread Negative Shock",sesgo:"Bearish",tipo:"Credit",estrategia:"Bear Call Spread",carry:"Positivo",ideal:"Post caída brusca",tags:"Bearish,Credit,Earnings"},
+  {nombre:"High Probability Bear Put Spreads",sesgo:"Bearish",tipo:"Debit",estrategia:"Bear Put Spread",carry:"Negativo",ideal:"Sesgo bajista IV baja",tags:"Bearish,Debit,High probability"},
+  {nombre:"Buy Cheap Puts",sesgo:"Bearish",tipo:"Debit",estrategia:"Long Put",carry:"Negativo",ideal:"IV baja empresas débiles",tags:"Bearish,Debit,High reward"},
+  {nombre:"Weekly Puts Explode 1 ATR",sesgo:"Bearish",tipo:"Debit",estrategia:"Long Put",carry:"Negativo",ideal:"Catalizador bajista 0-7 DTE",tags:"Bearish,Debit,High risk,0-7DTE"},
+  {nombre:"Bearish Put Diagonals High Profit",sesgo:"Bearish",tipo:"Debit",estrategia:"Diagonal Spread",carry:"Positivo",ideal:"IV baja sesgo bajista moderado",tags:"Bearish,Debit,Diagonal,High reward"},
+  {nombre:"Call Diagonals as Credit Spread",sesgo:"Bearish",tipo:"Credit",estrategia:"Diagonal Spread",carry:"Positivo",ideal:"Reemplaza bear call spread con mejor theta",tags:"Bearish,Credit,Diagonal,High probability"},
+  {nombre:"High Probability Iron Condors",sesgo:"Neutral",tipo:"Credit",estrategia:"Iron Condor",carry:"Positivo",ideal:"Mercado lateral IV alta",tags:"Neutral,Credit,Iron Condor,High probability"},
+  {nombre:"Iron Condor 20 Delta",sesgo:"Neutral",tipo:"Credit",estrategia:"Iron Condor",carry:"Positivo",ideal:"Mercado rango definido",tags:"Neutral,Credit,Iron Condor"},
+  {nombre:"Riskless Down Iron Condor",sesgo:"Bearish",tipo:"Credit",estrategia:"Iron Condor",carry:"Positivo",ideal:"Reducción volatilidad sesgo bajista",tags:"Bearish,Credit,Iron Condor,High probability"},
+  {nombre:"Earning Play Sell Iron Condor",sesgo:"Neutral",tipo:"Credit",estrategia:"Iron Condor",carry:"Positivo",ideal:"Earnings semana IV alta IV crush",tags:"Neutral,Credit,Earnings,Iron Condor"},
+  {nombre:"Earning Play Buy Straddle",sesgo:"Neutral",tipo:"Debit",estrategia:"Straddle",carry:"Negativo",ideal:"Earnings con movimiento esperado grande",tags:"Neutral,Debit,Earnings,High reward"},
+  {nombre:"Put Calendars High IV Difference",sesgo:"Neutral",tipo:"Debit",estrategia:"Calendar Spread",carry:"Positivo",ideal:"IV corto plazo mayor que largo",tags:"Neutral,Debit,Calendar,Volatility"},
+  {nombre:"Call Calendars High IV Difference",sesgo:"Neutral",tipo:"Debit",estrategia:"Calendar Spread",carry:"Positivo",ideal:"IV corto plazo mayor que largo",tags:"Neutral,Debit,Calendar,Volatility"},
+  {nombre:"Weekly Short Put $50/Day",sesgo:"Bullish",tipo:"Credit",estrategia:"Naked Put",carry:"Positivo",ideal:"Mercado alcista income semanal 0-7DTE",tags:"Bullish,Credit,0-7DTE,Income"},
+  {nombre:"Wheel Strategy Candidates",sesgo:"Bullish",tipo:"Credit",estrategia:"Wheel",carry:"Positivo",ideal:"Mercado lateral alcista income sistemático",tags:"Bullish,Credit,Wheel,Income"},
+  {nombre:"Unusual Options Volume",sesgo:"Neutral",tipo:"Signal",estrategia:"Cualquiera",carry:"Variable",ideal:"Detectar smart money movimientos",tags:"Unusual volume,Technical,Momentum"},
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+let scanSlots = [{file:null,desc:''},{file:null,desc:''},{file:null,desc:''},{file:null,desc:''},{file:null,desc:''}];
+let marketIntel = null;
+let intelBias = 'neutral';
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  buildSlots();
+  loadMarketIntel();
+});
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  if(tab==='intel') {
+    document.querySelector('.tabs .tab:nth-child(1)').classList.add('active');
+    document.getElementById('panel-intel').classList.add('active');
+  } else {
+    document.querySelector('.tabs .tab:nth-child(2)').classList.add('active');
+    document.getElementById('panel-analyzer').classList.add('active');
+  }
+}
+
+// ── BUILD SCAN SLOTS ──────────────────────────────────────────────────────
+function buildSlots() {
+  const container = document.getElementById('scanSlots');
+  container.innerHTML = '';
+  scanSlots.forEach((slot, i) => {
+    const div = document.createElement('div');
+    div.className = `scan-slot${slot.file ? ' has-file' : ''}`;
+    div.id = `slot-${i}`;
+    div.innerHTML = `
+      <div class="slot-header">
+        <span class="slot-num${slot.file ? ' active' : ''}">${i+1}</span>
+        <span class="slot-label">Scan ${i+1}${slot.file ? ' ✓' : ''}</span>
+      </div>
+      <div class="file-input-wrap">
+        <div class="file-btn${slot.file ? ' loaded' : ''}" id="filebtn-${i}">
+          ${slot.file ? '✓ '+slot.file.name : '📎 Subir CSV de Samurai'}
+        </div>
+        <input type="file" accept=".csv,.xlsx" onchange="handleFile(${i}, this)">
+      </div>
+      <textarea class="desc-input" placeholder="Descripción del scan (pega el texto de Samurai)&#10;Ej: Bearish Call Diagonal · Bearish Credit Diagonal · High probability · Limited risk · Out the money call diagonal..." 
+        onchange="scanSlots[${i}].desc=this.value">${slot.desc}</textarea>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function handleFile(idx, input) {
+  const file = input.files[0];
+  if(!file) return;
+  scanSlots[idx].file = file;
+  buildSlots();
+}
+
+// ── MARKET INTEL ──────────────────────────────────────────────────────────
+async function loadMarketIntel() {
+  const container = document.getElementById('intel-content');
+
+  const INTEL_PROMPT = `Eres un analista quant senior de opciones USA estilo Goldman Sachs prime brokerage. Tu objetivo: encontrar dinero HOY y esta semana.
+
+Busca en la web: pre-market movers, niveles SPY/QQQ/VIX ahora mismo, noticias de las ultimas horas, earnings hoy y manana, datos macro del dia, eventos Polymarket relevantes.
+
+ENFOQUE CRITICO: Que puede pasar HOY que mueva el mercado? Donde esta el dinero? Que catalizadores hay en las proximas 24-48 horas?
+
+Responde UNICAMENTE JSON valido, sin texto antes ni despues, sin markdown, strings sin caracteres especiales:
+{"fecha":"20 Mar 2026","sesgo_mercado":"Bearish","sesgo_explicacion":"SPY bajo 200DMA VIX elevado presion vendedora.","confianza":72,"oportunidad_hoy":"Descripcion concisa de la oportunidad mas clara del dia en 1 frase","catalizadores_hoy":["Dato macro 8:30am","Earnings TICKER pm","Fed speaker 2pm"],"headlines":[{"texto":"Headline breve sin comillas","impacto":"bull","fuente":"Reuters"},{"texto":"Otro headline","impacto":"bear","fuente":"MarketWatch"}],"niveles_clave":["SPY soporte 480","QQQ resistencia 410","VIX 25 zona de miedo"],"polymarket":[{"evento":"Evento corto","probabilidad":35,"impacto":"bear"}],"eventos_semana":["Lunes dato X","Jueves earnings Y"],"scans_recomendados":[{"nombre":"Sell OTM Call Spreads","razon":"Sesgo bajista resistencia clara hoy"},{"nombre":"Weekly Puts Explode 1 ATR","razon":"Catalizador bajista inminente"},{"nombre":"Riskless Down Iron Condor","razon":"IV alta reduccion volatilidad esperada"}],"resumen_ejecutivo":"Una frase de accion: donde esta el dinero hoy y que hacer."}
+
+Scans disponibles: ${SCAN_DB.map(s=>s.nombre).join(', ')}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1500,
+        tools: [{"type":"web_search_20250305","name":"web_search"}],
+        system: INTEL_PROMPT,
+        messages: [{role:'user', content:'Analiza el mercado de opciones USA hoy y dame el briefing completo en JSON.'}]
+      })
+    });
+
+    const data = await res.json();
+    const text = data.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+    const match = text.match(/\{[\s\S]*\}/);
+    if(!match) throw new Error('No se encontró JSON en la respuesta');
+    const intel = JSON.parse(match[0]);
+    marketIntel = intel;
+    intelBias = intel.sesgo_mercado?.toLowerCase() || 'neutral';
+    renderIntel(intel);
+  } catch(err) {
+    container.innerHTML = `<div style="padding:32px"><div class="error-box">Error cargando inteligencia de mercado: ${err.message}<br><br>Verifica tu conexión e intenta recargando la página.</div></div>`;
+  }
+}
+
+function renderIntel(d) {
+  const biasClass = {bullish:'bias-bullish',bearish:'bias-bearish',neutral:'bias-neutral',volatile:'bias-volatile'}[d.sesgo_mercado?.toLowerCase()] || 'bias-neutral';
+  const biasEmoji = {bullish:'↑',bearish:'↓',neutral:'→',volatile:'⚡'}[d.sesgo_mercado?.toLowerCase()] || '→';
+
+  const headlines = (d.headlines||[]).map(h => `
+    <div class="headline-item">
+      <div class="hl-dot ${h.impacto==='bull'?'bull':h.impacto==='bear'?'bear':'neut'}"></div>
+      <div>
+        <div class="hl-text">${h.texto}</div>
+        <div class="hl-source">${h.fuente||'Market'}</div>
+      </div>
+    </div>`).join('');
+
+  const polyItems = (d.polymarket||[]).map(p => {
+    const pct = p.probabilidad || 50;
+    const barColor = p.impacto==='bull' ? 'var(--green)' : p.impacto==='bear' ? 'var(--red)' : 'var(--yellow)';
+    return `
+    <div class="poly-item">
+      <div class="poly-event">${p.evento}</div>
+      <div class="poly-bar-wrap"><div class="poly-bar" style="width:${pct}%;background:${barColor}"></div></div>
+      <div class="poly-prob" style="color:${barColor}">${pct}%</div>
+    </div>`;
+  }).join('');
+
+  const scansRec = (d.scans_recomendados||[]).map(s => {
+    const scanInfo = SCAN_DB.find(db => db.nombre.toLowerCase().includes(s.nombre?.toLowerCase()?.substring(0,12)));
+    const tagClass = scanInfo?.sesgo==='Bullish'?'tag-bull':scanInfo?.sesgo==='Bearish'?'tag-bear':scanInfo?.tipo==='Credit'?'tag-credit':'tag-neut';
+    return `
+    <div class="scan-rec-card" onclick="switchTab('analyzer')">
+      <div class="scan-rec-name">${s.nombre}</div>
+      <div class="scan-rec-why">${s.razon}</div>
+      <div class="scan-rec-tags">
+        <span class="tag-pill ${tagClass}">${scanInfo?.sesgo||'Neutral'}</span>
+        <span class="tag-pill tag-credit">${scanInfo?.tipo||'Mixed'}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  const eventos = (d.eventos_semana||[]).map(e => `
+    <div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2)">📅 ${e}</div>
+  `).join('');
+
+  document.getElementById('intel-content').innerHTML = `
+    <div style="margin-bottom:24px;padding:20px;background:var(--s2);border:1px solid var(--border2);border-radius:8px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text);letter-spacing:2px;margin-bottom:8px">RESUMEN EJECUTIVO · ${d.fecha||'HOY'}</div>
+      <div style="font-size:15px;line-height:1.7;color:var(--white);font-weight:700;margin-bottom:10px">${d.resumen_ejecutivo}</div>
+      ${d.oportunidad_hoy ? `<div style="margin-top:10px;padding:10px 14px;background:rgba(255,200,64,0.06);border:1px solid rgba(255,200,64,0.2);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--yellow)">⚡ OPORTUNIDAD HOY: ${d.oportunidad_hoy}</div>` : ''}
+      ${d.niveles_clave && d.niveles_clave.length ? `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${d.niveles_clave.map(n=>`<span style="font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 8px;background:rgba(56,182,255,0.08);border:1px solid rgba(56,182,255,0.15);border-radius:3px;color:var(--blue)">${n}</span>`).join('')}</div>` : ''}
+    </div>
+
+    <div class="intel-grid">
+      <div class="intel-card">
+        <div class="card-header"><span class="card-header-icon">🎯</span><h3>Sesgo de Mercado</h3></div>
+        <div class="card-body">
+          <div class="bias-display">
+            <div class="bias-label ${biasClass}">${biasEmoji} ${d.sesgo_mercado?.toUpperCase()}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text);margin-bottom:12px">CONFIANZA: ${d.confianza||70}%</div>
+            <div class="bias-sub">${d.sesgo_explicacion}</div>
+          </div>
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text);letter-spacing:2px;margin-bottom:10px">EVENTOS ESTA SEMANA</div>
+            ${eventos || '<div style="font-size:12px;color:var(--text)">Sin eventos mayores detectados</div>'}
+          </div>
+        </div>
+      </div>
+
+      <div class="intel-card">
+        <div class="card-header"><span class="card-header-icon">📰</span><h3>Headlines del Mercado</h3></div>
+        <div class="card-body">
+          ${headlines || '<div style="font-size:12px;color:var(--text)">Sin headlines disponibles</div>'}
+        </div>
+      </div>
+
+      <div class="intel-card">
+        <div class="card-header"><span class="card-header-icon">📊</span><h3>Polymarket · Probabilidades</h3></div>
+        <div class="card-body">
+          ${polyItems || '<div style="font-size:12px;color:var(--text)">Sin datos de Polymarket disponibles</div>'}
+        </div>
+      </div>
+
+      <div class="intel-card">
+        <div class="card-header"><span class="card-header-icon">⚔️</span><h3>Scans Recomendados Hoy</h3></div>
+        <div class="card-body" style="padding:14px">
+          <div class="scan-recs">${scansRec || '<div style="font-size:12px;color:var(--text)">Cargando recomendaciones...</div>'}</div>
+          <div style="margin-top:12px;font-family:\'JetBrains Mono\',monospace;font-size:9px;color:var(--text)">Haz click en un scan para ir al analizador →</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── RUN ANALYSIS ──────────────────────────────────────────────────────────
+async function runAnalysis() {
+  const loadedSlots = scanSlots.filter(s => s.file);
+  if(loadedSlots.length === 0) {
+    alert('Sube al menos un CSV de Samurai para analizar.');
+    return;
+  }
+
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.textContent = 'ANALIZANDO...';
+
+  document.getElementById('resultsArea').innerHTML = `
+    <div class="loading-wrap">
+      <div class="loading-dots"><div class="ld"></div><div class="ld"></div><div class="ld"></div></div>
+      <div class="loading-text">Procesando ${loadedSlots.length} scan(s) · Aplicando filtros · Generando análisis...</div>
+    </div>`;
+
+  // Parse all CSVs
+  const parsedScans = [];
+  for(const slot of loadedSlots) {
+    if(!slot.file) continue;
+    const text = await slot.file.text();
+    const parsed = Papa.parse(text, {header:true, skipEmptyLines:true});
+    parsedScans.push({
+      filename: slot.file.name,
+      description: slot.desc || '(sin descripción)',
+      rows: parsed.data,
+      columns: parsed.meta.fields || []
+    });
+  }
+
+  const bias = document.getElementById('ctxBias').value;
+  const capital = document.getElementById('ctxCapital').value;
+  const effectiveBias = bias === 'usar_intel' ? (intelBias || 'neutral') : bias;
+
+  const scansSummary = parsedScans.map((s,i) => `
+=== SCAN ${i+1}: ${s.filename} ===
+DESCRIPCIÓN: ${s.description}
+COLUMNAS: ${s.columns.join(', ')}
+TRADES (${s.rows.length} total):
+${JSON.stringify(s.rows.slice(0,20), null, 1)}
+`).join('\n\n');
+
+  const SYSTEM = `Eres un analista de opciones senior tipo Goldman Sachs. Analizas trades de opciones en acciones e índices USA con criterio institucional.
+
+FILOSOFÍA DEL TRADER:
+- Máximo 7 DTE excepto trades explosivos con catalizador claro (earnings, breakout, evento macro)
+- Siempre preferir carry positivo (vender prima cara, comprar prima barata)
+- Estar corto en opciones caras, largo en opciones baratas
+- Si compras, que sea barato con razón clara y target definido
+- Estructura visual clara con strikes exactos
+
+REGLAS DE SCORING (0-100):
+- Prob Max Profit > 90%: +25 pts
+- IV Rank > 60%: +15 pts (para estrategias de crédito)
+- Stock Score Total (Fund+Growth+Tech) > 22/30: +15 pts
+- DTE ≤ 7: +15 pts (bonus por carry acelerado)
+- Theta Ratio > 1.3: +10 pts
+- IV Ratio > 1.05: +10 pts
+- ATR vs Breakeven favorable: +10 pts
+- Penalizar: earnings antes de exp (-15), delta alto (-10), prob loss >8% (-10)
+
+RESPONDE SOLO JSON sin markdown:
+{
+  "resumen": {"total_analizados": 0, "top_picks": 0, "sesgo_aplicado": "", "nota": ""},
+  "trades": [
+    {
+      "rank": 1,
+      "ticker": "NVDA",
+      "score": 87,
+      "direccion": "bullish|bearish|neutral",
+      "estrategia": "Bull Put Diagonal",
+      "subtitulo": "frase corta del setup",
+      "estructura": {
+        "legs": [
+          {"accion":"SELL","qty":1,"strike":"177.50","tipo":"PUT","expiracion":"27-MAR","precio":"$4.40"},
+          {"accion":"BUY","qty":1,"strike":"180.00","tipo":"PUT","expiracion":"10-APR","precio":"$6.65"}
+        ],
+        "debito_credito": "Débito neto: $2.25",
+        "max_ganancia": "$5.50",
+        "max_perdida": "$2.25",
+        "dte": "7 días"
+      },
+      "donde_ganas": "Si NVDA se mantiene sobre 175 hasta el viernes",
+      "donde_pierdes": "Si NVDA cae debajo de 172.75 (breakeven)",
+      "cuida": "Earnings el 27 Mayo — fuera del rango, pero vigilar momentum",
+      "horizonte": "DIA",
+      "go_nogo": "GO",
+      "go_razon": "IV favorable, theta positivo, soporte tecnico solido en 175",
+      "metricas": {"prob_profit":"64.8%","iv_rank":"46%","dte":"7d","theta_ratio":"1.36","score_calidad":"21/30"}
+    }
+  ]
+}
+
+CLASIFICACION horizonte: DIA = catalizador hoy, 0-2 DTE. SEMANA = 3-7 DTE con carry. Si el trader menciona un activo especifico, priorizalo si aparece en los scans.`;
+
+  const traderInput = document.getElementById('traderInput').value.trim();
+
+  const userMsg = `CONTEXTO DEL TRADER:
+- Sesgo mercado (auto): ${effectiveBias}
+- Capital por trade: ${capital}
+- Intel de mercado hoy: ${marketIntel ? marketIntel.resumen_ejecutivo : 'No disponible'}
+- Oportunidad del dia: ${marketIntel ? marketIntel.oportunidad_hoy || 'N/A' : 'N/A'}
+- Catalizadores hoy: ${marketIntel ? (marketIntel.catalizadores_hoy||[]).join(', ') : 'N/A'}
+- Niveles clave: ${marketIntel ? (marketIntel.niveles_clave||[]).join(', ') : 'N/A'}
+
+VISION PERSONAL DEL TRADER:
+${traderInput || 'Sin input adicional del trader.'}
+
+${scansSummary}
+
+IMPORTANTE: Clasifica cada trade como DIA (0-2 DTE, catalizador hoy) o SEMANA (3-7 DTE). Prioriza trades del DIA si hay catalizador claro. Aplica la vision del trader para filtrar y priorizar. Devuelve los mejores 3-5 trades en JSON.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system: SYSTEM,
+        messages:[{role:'user', content: userMsg}]
+      })
+    });
+
+    const data = await res.json();
+    const text = data.content.map(b=>b.text||'').join('');
+    const match = text.match(/\{[\s\S]*\}/);
+    if(!match) throw new Error('No se encontró JSON en la respuesta');
+    const result = JSON.parse(match[0]);
+    renderResults(result);
+
+  } catch(err) {
+    document.getElementById('resultsArea').innerHTML = `
+      <div class="error-box" style="margin:0">
+        ✗ ERROR: ${err.message}<br><br>
+        Intenta de nuevo. Si el error persiste, verifica que el CSV tenga el formato correcto de Samurai.
+      </div>`;
+  }
+
+  btn.disabled = false;
+  btn.textContent = '⚡ ANALIZAR TRADES';
+}
+
+// ── RENDER RESULTS ────────────────────────────────────────────────────────
+function renderResults(data) {
+  const {resumen, trades} = data;
+
+  const dirClass = d => d==='bullish'?'strat-bull':d==='bearish'?'strat-bear':'strat-neut';
+  const scoreClass = s => s>=75?'score-hi':s>=55?'score-md':'score-lo';
+  const rankClass = r => `r${Math.min(r,5)}`;
+
+  let html = `
+    <div class="results-summary">
+      <div class="sum-item">SCANS ANALIZADOS: <span>${resumen.total_analizados||'—'}</span></div>
+      <div class="sum-item">TOP PICKS: <span>${resumen.top_picks||trades.length}</span></div>
+      <div class="sum-item">SESGO: <span>${resumen.sesgo_aplicado||'—'}</span></div>
+      <div class="sum-item" style="flex:1;text-align:right;font-size:9px;color:var(--text)">${resumen.nota||''}</div>
+    </div>`;
+
+  trades.forEach(t => {
+    const legs = (t.estructura?.legs||[]).map(l => `
+      <tr>
+        <td class="leg-action ${l.accion==='SELL'?'leg-sell':'leg-buy'}">${l.accion}</td>
+        <td class="leg-qty">${l.qty}x</td>
+        <td class="leg-strike">${l.strike}</td>
+        <td class="leg-type">${l.tipo}</td>
+        <td class="leg-exp">${l.expiracion}</td>
+        <td class="leg-price">${l.precio}</td>
+      </tr>`).join('');
+
+    const m = t.metricas || {};
+    const goColor = t.go_nogo==='GO' ? 'var(--green)' : 'var(--red)';
+
+    html += `
+    <div class="trade-card ${rankClass(t.rank)}">
+      <div class="tc-top" onclick="toggleCard(this)">
+        <div class="tc-rank">#${t.rank}</div>
+        <div class="tc-main">
+          <div class="tc-ticker-row">
+            <span class="tc-ticker">${t.ticker}</span>
+            <span class="tc-strategy ${dirClass(t.direccion)}">${t.estrategia}</span>
+            ${t.horizonte === 'DIA' ? '<span style="font-family:JetBrains Mono,monospace;font-size:9px;padding:2px 8px;border-radius:3px;background:rgba(255,200,64,0.15);color:var(--yellow);border:1px solid rgba(255,200,64,0.3);letter-spacing:1px;">⚡ HOY</span>' : '<span style="font-family:JetBrains Mono,monospace;font-size:9px;padding:2px 8px;border-radius:3px;background:rgba(56,182,255,0.1);color:var(--blue);border:1px solid rgba(56,182,255,0.2);letter-spacing:1px;">📅 SEMANA</span>'}
+          </div>
+          <div class="tc-subtitle">${t.subtitulo}</div>
+        </div>
+        <div class="tc-score-area">
+          <div class="tc-score ${scoreClass(t.score)}">${t.score}</div>
+          <div class="tc-score-lbl">SCORE</div>
+        </div>
+        <div class="tc-chevron">▶</div>
+      </div>
+
+      <div class="tc-body">
+        <!-- STRUCTURE -->
+        <div class="structure-block">
+          <div class="struct-title">▸ ESTRUCTURA — QUÉ HACER</div>
+          <table class="legs-table">
+            <tbody>${legs}</tbody>
+          </table>
+          <div class="struct-summary">
+            <div class="struct-item">
+              <div class="si-label">NETO</div>
+              <div class="si-val">${t.estructura?.debito_credito||'—'}</div>
+            </div>
+            <div class="struct-item">
+              <div class="si-label">MÁX GANANCIA</div>
+              <div class="si-val pos">${t.estructura?.max_ganancia||'—'}</div>
+            </div>
+            <div class="struct-item">
+              <div class="si-label">MÁX PÉRDIDA</div>
+              <div class="si-val neg">${t.estructura?.max_perdida||'—'}</div>
+            </div>
+            <div class="struct-item">
+              <div class="si-label">DTE</div>
+              <div class="si-val">${t.estructura?.dte||'—'}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO BLOCKS -->
+        <div class="info-blocks">
+          <div class="info-block">
+            <div class="ib-title green">🟢 DÓNDE GANAS</div>
+            <div class="ib-text">${t.donde_ganas}</div>
+          </div>
+          <div class="info-block">
+            <div class="ib-title red">🔴 DÓNDE PIERDES</div>
+            <div class="ib-text">${t.donde_pierdes}</div>
+          </div>
+          <div class="info-block">
+            <div class="ib-title yellow">⚠️ TEN CUIDADO</div>
+            <div class="ib-text">${t.cuida}</div>
+          </div>
+        </div>
+
+        <!-- METRICS -->
+        <div class="metrics-row">
+          <div class="metric-cell">
+            <div class="mc-label">Prob Profit</div>
+            <div class="mc-val">${m.prob_profit||'—'}</div>
+          </div>
+          <div class="metric-cell">
+            <div class="mc-label">IV Rank</div>
+            <div class="mc-val">${m.iv_rank||'—'}</div>
+          </div>
+          <div class="metric-cell">
+            <div class="mc-label">DTE</div>
+            <div class="mc-val">${m.dte||'—'}</div>
+          </div>
+          <div class="metric-cell">
+            <div class="mc-label">Theta Ratio</div>
+            <div class="mc-val">${m.theta_ratio||'—'}</div>
+          </div>
+          <div class="metric-cell">
+            <div class="mc-label">Calidad</div>
+            <div class="mc-val">${m.score_calidad||'—'}</div>
+          </div>
+        </div>
+
+        <!-- GO/NOGO -->
+        <div class="go-nogo">
+          <div class="go-reason">${t.go_razon}</div>
+          <button class="go-btn ${t.go_nogo==='GO'?'go':'nogo'}"
+            style="color:${goColor};border-color:${goColor}20">
+            ${t.go_nogo==='GO'?'✓ GO':'✗ NO GO'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('resultsArea').innerHTML = html;
+}
+
+function toggleCard(el) {
+  const body = el.nextElementSibling;
+  const chev = el.querySelector('.tc-chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+</script>
+</body>
+</html>
